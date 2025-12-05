@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FairHireSA | Job Posting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7fafd;
+      color: #333;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #303131;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 40px;
+    }
+
+    .logo span {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* FORM CONTAINER */
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      padding: 35px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0077cc;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: 1.5px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+      transition: border-color 0.3s;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0077cc;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn {
+      margin-top: 35px;
+      width: 100%;
+      padding: 16px;
+      background-color: #0077cc;
+      color: white;
+      font-size: 1.1em;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      box-shadow: 0 4px 10px rgba(0, 119, 204, 0.3);
+    }
+
+    .btn:hover {
+      background-color: #005fa3;
+    }
+
+    .success {
+      margin-top: 25px;
+      color: green;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: black;
+      color: rgb(68, 144, 214);
+      padding: 20px 30px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+     footer {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 24px 20px 10px 20px;
+      font-size: 0.95rem;
+      user-select: none;
+      margin-top: auto;
+    }
+    .footer-icons {
+      margin-bottom: 10px;
+    }
+    .footer-icons a {
+      color: #fff;
+      margin: 0 10px;
+      font-size: 1.5em;
+      transition: color 0.2s;
+    }
+    .footer-icons a:hover {
+      color: #0077cc;
+    }
+    .footer-btn {
+      background-color: #0077cc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      margin: 6px 8px 0 8px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+      outline: none;
+      display: inline-block;
+    }
+    .footer-btn:hover, .footer-btn:focus, .footer-btn:active {
+      background-color: #005fa3;
+      color: #fff;
+
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 10px 0 0;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="job-fair-logo-template-find-job-job-fair-business-people-icon-isolated-white-background-job-fair-logo-template-find-job-job-277432656.webp" alt="FairHireSA Logo" />
+      <span class="logo-text">FairHireSA</span>
+    </div>
+    <nav>
+      <a href="welcome_m.html">Dashboard</a>
+      <a href="applicant_shortlist.html"><i class="bi bi-plus-circle" style="margin-right:6px;"></i>Shortlist Applicants</a>
+      <a href="view_applicants.html"><i class="bi bi-people-fill" style="margin-right:6px;"></i>View Applicants</a>
+      <a href="update_jobs.html"><i class="bi bi-pencil-square" style="margin-right:6px;"></i>Update Jobs</a>
+      <a class="logout" href="hr_login.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </nav>
+  </header>
+
+
+  <!-- JOB POSTING FORM -->
+  <div class="container">
+    <h2>Post a New Job</h2>
+    <form id="jobPostForm">
+      <label for="jobTitle">Job Title</label>
+      <input type="text" id="jobTitle" name="jobTitle" placeholder="E.g. Software Developer" required />
+
+      <label for="jobType">Job Type</label>
+      <select id="jobType" name="jobType" required>
+        <option value="" disabled selected>Select job type</option>
+        <option value="Full-time">Full-time</option>
+        <option value="Part-time">Part-time</option>
+        <option value="Contract">Contract</option>
+        <option value="Internship">Internship</option>
+        <option value="Temporary">Temporary</option>
+      </select>
+
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" placeholder="E.g. Johannesburg, South Africa" required />
+
+      <label for="qualificationReq">Minimum Qualification</label>
+      <input type="text" id="qualificationReq" name="qualificationReq" placeholder="E.g. Diploma in ICT" required />
+
+      <label for="skillsReq">Required Skills</label>
+      <textarea id="skillsReq" name="skillsReq" placeholder="E.g. Java, SQL, Communication Skills" required></textarea>
+
+      <label for="jobDescription">Job Description</label>
+      <textarea id="jobDescription" name="jobDescription" placeholder="Describe the responsibilities and requirements" required></textarea>
+
+      <button type="submit" class="btn">Post Job</button>
+
+      <div class="success" id="successMsg">✅ Job posted successfully!</div>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-icons">
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="mailto:info@fairhiresa.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+    </div>
+    <div>
+      <button class="footer-btn" onclick="showFooterModal('about')">About Us</button>
+      <button class="footer-btn" onclick="showFooterModal('feedback')">Feedback</button>
+      <button class="footer-btn" onclick="showFooterModal('help')">Help</button>
+      <button class="footer-btn" onclick="showFooterModal('privacy')">Privacy & Policy</button>
+      <button class="footer-btn" onclick="showFooterModal('terms')">Terms & Conditions</button>
+    </div>
+    <div style="margin-top:12px;">
+      &copy; 2025 FairHireSA. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Simple Modal for Footer Info -->
+  <div id="footerModal" style="display:none;position:fixed;z-index:9999;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;">
+    <div style="background:#fff;color:#222;max-width:400px;width:90%;border-radius:10px;padding:28px 20px;position:relative;box-shadow:0 8px 32px rgba(0,0,0,0.18);">
+      <button onclick="document.getElementById('footerModal').style.display='none'" style="position:absolute;top:10px;right:16px;background:none;border:none;font-size:1.5rem;cursor:pointer;">&times;</button>
+      <div id="footerModalContent"></div>
+    </div>
+  </div>
+  <script>
+    function showFooterModal(type) {
+      const modal = document.getElementById('footerModal');
+      const content = document.getElementById('footerModalContent');
+      let html = '';
+      if(type === 'about') {
+        html = "<h3>About Us</h3><p>FairHireSA is dedicated to promoting fairness and transparency in employment opportunities across South Africa.</p>";
+      } else if(type === 'feedback') {
+        html = "<h3>Feedback</h3><p>We value your feedback! Please email us at feedback@fairhiresa.com or use our contact form.</p>";
+      } else if(type === 'help') {
+        html = "<h3>Help</h3><p>For assistance, visit our Help Center or contact our support team at help@fairhiresa.com.</p>";
+      } else if(type === 'privacy') {
+        html = "<h3>Privacy & Policy</h3><p>Your privacy is important to us. Read our full privacy policy on our website for more details.</p>";
+      } else if(type === 'terms') {
+        html = "<h3>Terms & Conditions</h3><p>By using FairHireSA, you agree to our terms and conditions. Please review them carefully.</p>";
+      }
+      content.innerHTML = html;
+      modal.style.display = 'flex';
+    }
+    // Close modal on background click
+    document.getElementById('footerModal').onclick = function(e) {
+      if(e.target === this) this.style.display = 'none';
+    }
+  </script>
+
+  <script>
+    document.getElementById('jobPostForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      // Simulate job posting success
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+    });
+  </script>
+  </body>
+</html>

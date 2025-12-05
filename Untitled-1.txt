@@ -1,0 +1,86 @@
+<?php
+// Database connection
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "fairhire";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Get POST data
+$name = trim($_POST['name'] ?? '');
+$lastname = trim($_POST['lastname'] ?? '');
+$cellno = trim($_POST['cellno'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$address = trim($_POST['address'] ?? '');
+$username = trim($_POST['username'] ?? '');
+$password = $_POST['password'] ?? '';
+$role = $_POST['role'] ?? '';
+$skills = trim($_POST['skills'] ?? '');
+$qualification = $_POST['qualification'] ?? '';
+$position = trim($_POST['position'] ?? '');
+
+// Validate required fields
+if (!$name || !$lastname || !$cellno || !$email || !$address || !$username || !$password || !$role || !$skills || !$qualification) {
+    die("Please fill in all required fields.");
+}
+
+// Check if username or email already exists
+$stmt = $conn->prepare("SELECT pid FROM persons WHERE username = ? OR email = ?");
+$stmt->bind_param("ss", $username, $email);
+$stmt->execute();
+$stmt->store_result();
+if ($stmt->num_rows > 0) {
+    $stmt->close();
+    die("Username or email already exists.");
+}
+$stmt->close();
+
+// Hash password
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+// Insert into persons table
+$stmt = $conn->prepare("INSERT INTO persons (name, lastname, cellno, email, address, password, username, role, skills, qualification) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+$stmt->bind_param("ssssssssss", $name, $lastname, $cellno, $email, $address, $hashedPassword, $username, $role, $skills, $qualification);
+
+if ($stmt->execute()) {
+    $pid = $stmt->insert_id;
+
+    if ($role === "applicant") {
+        // Handle PDF upload for applicant
+        $certPath = "";
+        if (isset($_FILES['certification']) && $_FILES['certification']['error'] === UPLOAD_ERR_OK) {
+            $fileTmp = $_FILES['certification']['tmp_name'];
+            $fileName = basename($_FILES['certification']['name']);
+            $targetDir = "uploads/";
+            if (!is_dir($targetDir)) mkdir($targetDir, 0777, true);
+            $targetFile = $targetDir . uniqid() . "_" . $fileName;
+            if (move_uploaded_file($fileTmp, $targetFile)) {
+                $certPath = $targetFile;
+            }
+        }
+        $stmt2 = $conn->prepare("INSERT INTO applicant (pid, certification) VALUES (?, ?)");
+        $stmt2->bind_param("is", $pid, $certPath);
+        $stmt2->execute();
+        $stmt2->close();
+    } elseif ($role === "manager") {
+        // Store position for manager
+        $stmt2 = $conn->prepare("INSERT INTO manager (pid, position) VALUES (?, ?)");
+        $stmt2->bind_param("is", $pid, $position);
+        $stmt2->execute();
+        $stmt2->close();
+    }
+
+    $stmt->close();
+    $conn->close();
+    header("Location: login.html?success=1");
+    exit();
+} else {
+    echo "Error: " . $stmt->error;
+    $stmt->close();
+    $conn->close();
+}
+?>
